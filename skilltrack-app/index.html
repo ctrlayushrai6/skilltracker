@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<meta name="theme-color" content="#0f6b52">
+<title>SkillTrack</title>
+<style>
+:root{--bg:#f3f5f2;--card:#fff;--ink:#17221d;--mute:#5d6b63;--line:#d9e0da;--acc:#0f6b52;--on:#fff;--soft:#e2f0e9;--warn:#9a5b00;--bad:#a8322a}
+@media (prefers-color-scheme:dark){:root{--bg:#101613;--card:#18211d;--ink:#e6ede8;--mute:#9aaba1;--line:#2b3832;--acc:#5fd0a8;--on:#08130f;--soft:#1d332a;--warn:#e3a94b;--bad:#f08a80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:26px;margin:0}h2{font-size:18px;margin:22px 0 10px}h3{font-size:16px;margin:0}
+.mute{color:var(--mute);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grow{flex:1;min-width:160px}
+input,select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;max-width:100%}
+button{font:inherit;cursor:pointer;border-radius:8px;padding:8px 13px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button.pri{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+button.link{border:0;background:none;color:var(--mute);padding:4px 6px;font-size:13px}
+a{color:var(--acc)}
+.tag{font-size:12px;border-radius:99px;padding:2px 9px;background:var(--soft);color:var(--acc);white-space:nowrap}
+.tag.w{color:var(--warn)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;border-bottom:1px solid var(--line)}
+nav button{border:0;background:none;border-radius:0;border-bottom:3px solid transparent;color:var(--mute)}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--acc);font-weight:600}
+label.step{display:flex;gap:8px;margin:6px 0;align-items:flex-start}
+label.step input{margin-top:5px}
+.err{color:var(--bad)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>SkillTrack</h1>
+<div class="mute">Study it, test it, see which jobs it leads to.</div>
+<div id="stats" class="row" style="margin-top:10px"></div>
+<div id="notice" class="mute" role="status" style="margin-top:6px">Loading your data…</div>
+<nav role="tablist">
+<button data-tab="study" role="tab">My studies</button>
+<button data-tab="jobs" role="tab">Job ideas</button>
+<button data-tab="certs" role="tab">Certificates</button>
+<button data-tab="settings" role="tab">Settings</button>
+</nav>
+<div id="view"></div>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
