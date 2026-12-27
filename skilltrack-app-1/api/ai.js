@@ -17,8 +17,7 @@ function tooMany(ip) {
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Use POST." });
-  const { GEMINI_API_KEY, GEMINI_MODEL = "gemini-3.8-flash","gemini-3.5-flash-lite",
-  "gemini-helium","gemini-3.1-flash-lite" } = process.env;
+  const { GEMINI_API_KEY, GEMINI_MODEL = "gemini-3.8-flash" } = process.env;
   if (!GEMINI_API_KEY) return res.status(500).json({ error: "Add GEMINI_API_KEY in Vercel, then redeploy." });
   const { task, info } = req.body || {};
   if (!Object.hasOwn(PROMPTS, task) || !info || JSON.stringify(info).length > 8000)
